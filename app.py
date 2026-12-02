@@ -117,8 +117,8 @@ with tab_key:
     form_all = q.by_factor(con, everything, "Form Before Injury").set_index("Form Before Injury")
     team_all = q.team_impact(con, everything).set_index("position_group")
     knee, hamstring = types_all.loc["Knee Injury"], types_all.loc["Hamstring Injury"]
-    rho_days = rated_all["days"].corr(rated_all["rating_change"], method="spearman")
-    rho_form = rated_all["rating_before"].corr(rated_all["rating_change"], method="spearman")
+    rho_days = rated_all["days"].rank().corr(rated_all["rating_change"].rank())
+    rho_form = rated_all["rating_before"].rank().corr(rated_all["rating_change"].rank())
     young_one = rated_all[(rated_all["age_group"] == "Under 27")
                           & (rated_all["history"] == "One Injury That Season")]
     young_one_r = young_one["rating_before"].corr(young_one["rating_after"])
