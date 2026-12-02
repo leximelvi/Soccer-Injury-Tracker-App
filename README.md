@@ -1,6 +1,6 @@
 # ⚽ Soccer Injury Tracker
 
-**Live app: coming soon** (deploying on Streamlit Community Cloud)
+**[Open the live app](https://soccer-injury-tracker.streamlit.app/)**
 
 <img width="1475" height="804" alt="Screenshot 2026-12-02 at 3 49 02 PM" src="https://github.com/user-attachments/assets/938e4ab4-14ab-4231-86f3-664fd4093c21" />
 
