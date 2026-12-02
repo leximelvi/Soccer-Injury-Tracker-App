@@ -2,7 +2,7 @@
 
 **Live app: coming soon** (deploying on Streamlit Community Cloud)
 
-![Soccer Injury Tracker: key findings]<img width="1503" height="810" alt="Screenshot 2026-12-02 at 3 39 22 PM" src="https://github.com/user-attachments/assets/eeeeae7d-389c-4dd8-8d71-b396d8849afc" />
+<img width="1503" height="810" alt="Screenshot 2026-12-02 at 3 39 22 PM" src="https://github.com/user-attachments/assets/eeeeae7d-389c-4dd8-8d71-b396d8849afc" />
 
 
 An interactive Python app, backed by a SQL database, that shows how long Premier League players are out with each type of injury, whether they come back at the same level, and how much their team misses them.
