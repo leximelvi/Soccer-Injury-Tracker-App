@@ -9,14 +9,14 @@ import sqlite3
 import pandas as pd
 
 # Same age split as the original 2023/24 analysis
-AGE_GROUP_SQL = "CASE WHEN i.age < 27 THEN 'Under 27' ELSE '27 and older' END"
-AGE_GROUPS = ["Under 27", "27 and older"]
+AGE_GROUP_SQL = "CASE WHEN i.age < 27 THEN 'Under 27' ELSE '27 and Older' END"
+AGE_GROUPS = ["Under 27", "27 and Older"]
 
 # Injury history, as in the original analysis: did the player have one absence
 # that season, or more than one? (f.season_absences comes from the filtered CTE)
-HISTORY_SQL = ("CASE WHEN f.season_absences = 1 THEN 'One injury that season' "
-               "ELSE 'More than one that season' END")
-HISTORIES = ["One injury that season", "More than one that season"]
+HISTORY_SQL = ("CASE WHEN f.season_absences = 1 THEN 'One Injury That Season' "
+               "ELSE 'More than One That Season' END")
+HISTORIES = ["One Injury That Season", "More than One That Season"]
 
 # How days out are counted (chosen in the sidebar). Whitelisted, never user text.
 DAYS_COLUMNS = {
@@ -26,19 +26,19 @@ DAYS_COLUMNS = {
 
 # Ways to group absences. label SQL, and SQL that sorts the groups in a sensible order.
 FACTORS = {
-    "Injury type": ("i.injury_type", "COUNT(*) DESC"),
+    "Injury Type": ("i.injury_type", "COUNT(*) DESC"),
     "Position": ("i.position_group",
                  "CASE i.position_group WHEN 'Goalkeeper' THEN 1 WHEN 'Defender' THEN 2 "
                  "WHEN 'Midfielder' THEN 3 ELSE 4 END"),
-    "Age group": (AGE_GROUP_SQL, "MIN(i.age)"),
-    "Injury history": (HISTORY_SQL, "MIN(f.season_absences)"),
+    "Age Group": (AGE_GROUP_SQL, "MIN(i.age)"),
+    "Injury History": (HISTORY_SQL, "MIN(f.season_absences)"),
     "Severity": ("COALESCE(NULLIF(i.severity, ''), 'Illness')", "COUNT(*) DESC"),
     "Season": ("i.season", "i.season"),
-    "Time out": ("CASE WHEN f.days < 14 THEN 'Under 2 weeks' WHEN f.days < 30 THEN '2-4 weeks' "
-                 "WHEN f.days < 60 THEN '1-2 months' ELSE '2+ months' END", "MIN(f.days)"),
-    "Form before injury": ("CASE WHEN i.rating_before IS NULL THEN 'No rating' "
+    "Time Out": ("CASE WHEN f.days < 14 THEN 'Under 2 Weeks' WHEN f.days < 30 THEN '2-4 Weeks' "
+                 "WHEN f.days < 60 THEN '1-2 Months' ELSE '2+ Months' END", "MIN(f.days)"),
+    "Form Before Injury": ("CASE WHEN i.rating_before IS NULL THEN 'No Rating' "
                            "WHEN i.rating_before < 6.5 THEN 'Below 6.5' "
-                           "WHEN i.rating_before < 7 THEN '6.5-6.9' ELSE '7.0 and above' END",
+                           "WHEN i.rating_before < 7 THEN '6.5-6.9' ELSE '7.0 and Above' END",
                            "MIN(COALESCE(i.rating_before, 99))"),
 }
 
@@ -299,11 +299,11 @@ def injury_list(con, filters) -> pd.DataFrame:
         WITH {cte}
         SELECT p.player_name AS Player, i.team AS Team, i.season AS Season,
                i.position AS Position, i.age AS Age, i.injury_type AS Injury,
-               i.injury_reported AS "As reported", i.severity AS Severity,
+               i.injury_reported AS "As Reported", i.severity AS Severity,
                i.injury_date AS Injured, i.return_date AS Returned,
-               f.days AS "Days out",
-               ROUND(i.rating_before, 2) AS "Rating before",
-               ROUND(i.rating_after, 2)  AS "Rating after",
+               f.days AS "Days Out",
+               ROUND(i.rating_before, 2) AS "Rating Before",
+               ROUND(i.rating_after, 2)  AS "Rating After",
                CASE WHEN i.multiple_injuries THEN 'Combined injuries' END AS Flag
         FROM filtered f
         JOIN injuries i ON i.injury_id = f.injury_id
@@ -317,11 +317,11 @@ def player_history(con, player_name: str) -> pd.DataFrame:
     sql = """
         SELECT ROW_NUMBER() OVER (ORDER BY i.injury_date) AS "Absence #",
                i.season AS Season, i.team AS Team, i.injury_type AS Injury,
-               i.injury_reported AS "As reported",
+               i.injury_reported AS "As Reported",
                i.injury_date AS Injured, i.return_date AS Returned,
-               i.days_calendar AS "Days out", i.days_specific AS "Days out (adjusted)",
-               ROUND(i.rating_before, 2) AS "Rating before",
-               ROUND(i.rating_after, 2)  AS "Rating after",
+               i.days_calendar AS "Days Out", i.days_specific AS "Days Out (Adjusted)",
+               ROUND(i.rating_before, 2) AS "Rating Before",
+               ROUND(i.rating_after, 2)  AS "Rating After",
                i.correction_note AS Note
         FROM injuries i
         JOIN players p ON p.player_id = i.player_id
