@@ -1,0 +1,104 @@
+raw_label,category,severity,source
+abdominal muscle strain,Abdominal Injury,Minor,"Same rules, other seasons"
+abdominal problems,Abdominal Injury,Minor,"Same rules, other seasons"
+achilles tendon irritation,Achilles Tendon Problems,Minor,"Same rules, other seasons"
+achilles tendon problems,Achilles Tendon Problems,Minor,Original notebook
+achilles tendon rupture,Achilles Tendon Problems,Major,"Same rules, other seasons"
+"hamstring injury, archilles tendon rupture and inner ligament injury",Achilles Tendon Problems,Major,"Same rules, other seasons"
+ankle injury,Ankle Injury,Minor,Original notebook
+ankle problems,Ankle Injury,Minor,"Same rules, other seasons"
+ankle sprain,Ankle Injury,Minor,"Same rules, other seasons"
+broken ankle,Ankle Injury,Major,"Same rules, other seasons"
+bruise on ankle,Ankle Injury,Minor,"Same rules, other seasons"
+injury to the ankle,Ankle Injury,Minor,Original notebook
+torn ankle ligaments,Ankle Injury,Major,Original notebook
+arm injury,Arm Injury,Minor,"Same rules, other seasons"
+broken arm,Arm Injury,Major,"Same rules, other seasons"
+ack injury,Back Injury,Minor,Original notebook
+back injury,Back Injury,Minor,Original notebook
+back problems,Back Injury,Minor,"Same rules, other seasons"
+fitness and broken cheekbone,Broken Cheekbone,Major,Original notebook
+appendectomy and calf injury,Calf Injury,Major,"Same rules, other seasons"
+calf injury,Calf Injury,Minor,Original notebook
+calf muscle tear,Calf Injury,Major,"Same rules, other seasons"
+calf problems,Calf Injury,Minor,Original notebook
+calf strain,Calf Injury,Minor,Original notebook
+bruised ribs,Chest Injury,Minor,"Same rules, other seasons"
+chest injury,Chest Injury,Minor,Original notebook
+concussion,Concussion,Minor,Original notebook
+depression,EXCLUDE,,Dropped (as in original)
+fitness,EXCLUDE,,Dropped (as in original)
+quarantine,EXCLUDE,,Dropped (as in original)
+elbow injury,Elbow Injury,Minor,"Same rules, other seasons"
+broken foot,Foot Injury,Major,"Same rules, other seasons"
+foot injury,Foot Injury,Minor,Original notebook
+metatarsal fracture,Foot Injury,Major,Original notebook
+groin injury,Groin Injury,Minor,Original notebook
+groin problems,Groin Injury,Minor,"Same rules, other seasons"
+groin strain,Groin Injury,Minor,"Same rules, other seasons"
+groin surgery,Groin Injury,Major,Original notebook
+groin surgery and elbow injury,Groin Injury,Major,"Same rules, other seasons"
+inflammation of pubic bone,Groin Injury,Minor,Original notebook
+hamstring injury,Hamstring Injury,Minor,Original notebook
+hamstring strain,Hamstring Injury,Minor,"Same rules, other seasons"
+hand injury,Hand Injury,Minor,"Same rules, other seasons"
+facial fracture,Head Injury,Major,"Same rules, other seasons"
+head injury,Head Injury,Minor,"Same rules, other seasons"
+hip flexor problems,Hip Injury,Minor,"Same rules, other seasons"
+hip injury,Hip Injury,Minor,Original notebook
+hip problems,Hip Injury,Minor,Original notebook
+bronchitis,Ill,,"Same rules, other seasons"
+cold,Ill,,Original notebook
+coronavirus,Ill,,"Same rules, other seasons"
+fever,Ill,,Original notebook
+ill,Ill,,Original notebook
+malaria,Ill,,"Same rules, other seasons"
+shingles,Ill,,"Same rules, other seasons"
+tonsillitis,Ill,,"Same rules, other seasons"
+virus,Ill,,"Same rules, other seasons"
+infection,Infection,,Original notebook
+ankle and knee injury,Knee Injury,Minor,"Same rules, other seasons"
+broken nose and knee injury,Knee Injury,Major,"Same rules, other seasons"
+cruciate ligament injury,Knee Injury,Major,"Same rules, other seasons"
+cruciate ligament surgery,Knee Injury,Major,Original notebook
+cruciate ligament tear,Knee Injury,Major,"Same rules, other seasons"
+inner ligament injury,Knee Injury,Minor,"Same rules, other seasons"
+internal ligament tear,Knee Injury,Major,"Same rules, other seasons"
+knee injury,Knee Injury,Minor,Original notebook
+knee problems,Knee Injury,Minor,"Same rules, other seasons"
+knee problems and calf injury,Knee Injury,Minor,"Same rules, other seasons"
+knee surgery,Knee Injury,Major,Original notebook
+meniscus injury,Knee Injury,Major,Original notebook
+outer ligament problems,Knee Injury,Minor,"Same rules, other seasons"
+torn knee ligaments,Knee Injury,Major,"Same rules, other seasons"
+broken fibula,Leg Injury,Major,"Same rules, other seasons"
+leg injury,Leg Injury,Minor,"Same rules, other seasons"
+shin injury,Leg Injury,Minor,"Same rules, other seasons"
+bruise,Minor Knock,Minor,"Same rules, other seasons"
+ill & knock,Minor Knock,Minor,"Same rules, other seasons"
+knock,Minor Knock,Minor,"Same rules, other seasons"
+minor knock,Minor Knock,Minor,Original notebook
+muscle fatigue,Muscle Injury,Minor,"Same rules, other seasons"
+muscle injury,Muscle Injury,Minor,Original notebook
+muscle strain,Muscle Injury,Minor,Original notebook
+muscular problems,Muscle Injury,Minor,"Same rules, other seasons"
+torn muscle bundle,Muscle Injury,Major,"Same rules, other seasons"
+neck injury,Neck Injury,Minor,"Same rules, other seasons"
+shoulder injury,Shoulder Injury,Minor,Original notebook
+adductor injury,Thigh Injury,Minor,Original notebook
+adductor pain,Thigh Injury,Minor,Original notebook
+dead leg,Thigh Injury,Minor,"Same rules, other seasons"
+thigh problems,Thigh Injury,Minor,Original notebook
+torn thigh muscle,Thigh Injury,Major,"Same rules, other seasons"
+broken toe,Toe Injury,Major,"Same rules, other seasons"
+toe injury,Toe Injury,Minor,Original notebook
+hairline fracture,Unknown Injury,Major,"Same rules, other seasons"
+inflammation bone,Unknown Injury,Minor,"Same rules, other seasons"
+ligament injury,Unknown Injury,Minor,"Same rules, other seasons"
+ligament stretching,Unknown Injury,Minor,"Same rules, other seasons"
+stress reaction of the bone,Unknown Injury,Minor,"Same rules, other seasons"
+tendon irritation,Unknown Injury,Minor,"Same rules, other seasons"
+tendon rupture,Unknown Injury,Major,"Same rules, other seasons"
+unknown injur,Unknown Injury,Minor,Original notebook
+unknown injury,Unknown Injury,Minor,Original notebook
+unknown surgery,Unknown Injury,Major,"Same rules, other seasons"
