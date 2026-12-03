@@ -61,7 +61,7 @@ Raw Kaggle CSV → All Seasons Data Clean Up.ipynb → cleaned CSVs → build_db
 
 Every chart comes from a parameterized SQL query in `queries.py`, using CTEs, `JOIN`, `GROUP BY`, `HAVING`, `CASE`, and window functions (`ROW_NUMBER() OVER (PARTITION BY ...)` to calculate medians, which SQLite doesn't have built in).
 
-How I worked: I built this with AI assistance (Claude) for the app and database code. The research question, data-cleaning decisions, choice of what to analyze, and checks of the results against my original 2023/24 analysis are my own.
+**How I worked:** I built this with AI assistance (Claude) for the app and database code. The research question, data-cleaning decisions, choice of what to analyze, and checks of the results against my original 2023/24 analysis are my own.
 
 ## How to run it
 
@@ -81,7 +81,7 @@ Following the full data cycle: acquisition → cleaning → visualization → mo
 - [x] Clean five seasons of data, with sourced corrections
 - [x] SQL database with related tables
 - [x] Interactive app with filters, charts, team impact, and player lookup
-- [ ] Deploy on Streamlit Community Cloud
+- [x] Deploy on Streamlit Community Cloud
 - [ ] Add more clubs and leagues
 - [ ] Model: predict days out and rating change from injury type, position, age, pre-injury form, and injury history
 - [ ] Partner with a local high school or college team to log their injuries in the app
