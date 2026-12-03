@@ -61,6 +61,8 @@ Raw Kaggle CSV → All Seasons Data Clean Up.ipynb → cleaned CSVs → build_db
 
 Every chart comes from a parameterized SQL query in `queries.py`, using CTEs, `JOIN`, `GROUP BY`, `HAVING`, `CASE`, and window functions (`ROW_NUMBER() OVER (PARTITION BY ...)` to calculate medians, which SQLite doesn't have built in).
 
+Built with AI assistance; the questions, data decisions and checks of the results are mine.
+
 ## How to run it
 
 ```bash
