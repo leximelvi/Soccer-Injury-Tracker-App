@@ -15,7 +15,7 @@ DROP TABLE IF EXISTS players;
 
 CREATE TABLE players (
     player_id   INTEGER PRIMARY KEY,
-    player_name TEXT NOT NULL UNIQUE
+    player_name TEXT NOT NULL UNIQUE COLLATE NOCASE
 );
 
 CREATE TABLE injuries (

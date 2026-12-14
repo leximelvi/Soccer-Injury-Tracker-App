@@ -7,6 +7,7 @@ The app also runs this automatically if the database file is missing.
 
 from pathlib import Path
 import sqlite3
+import unicodedata
 
 import pandas as pd
 
@@ -15,6 +16,12 @@ INJURIES_CSV = ROOT / "data" / "injuries_clean.csv"
 RESULTS_CSV = ROOT / "data" / "team_results.csv"
 DB_PATH = ROOT / "data" / "injuries.db"
 SCHEMA_PATH = ROOT / "schema.sql"
+
+# The same player sometimes appears with different capitalization across
+# seasons. Map each variant to one standard spelling.
+NAME_FIXES = {
+    "Donny Van De Beek": "Donny van de Beek",
+}
 
 # CSV column -> match offset relative to the injury
 RATING_COLUMNS = {
@@ -61,8 +68,26 @@ def _insert(con, table: str, df: pd.DataFrame) -> None:
     con.executemany(f"INSERT INTO {table} ({cols}) VALUES ({marks})", df.itertuples(index=False))
 
 
+def _name_key(name: str) -> str:
+    """Compare names ignoring capitalization, accents and extra spaces."""
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return " ".join(plain.casefold().split())
+
+
+def standardize_names(names: pd.Series) -> pd.Series:
+    """Apply NAME_FIXES, then stop if two spellings of one player remain."""
+    names = names.str.strip().replace(NAME_FIXES)
+    spellings = names.groupby(names.map(_name_key)).unique()
+    clashes = spellings[spellings.map(len) > 1]
+    if not clashes.empty:
+        found = "; ".join(" / ".join(v) for v in clashes)
+        raise ValueError(f"Same player spelled more than one way: {found}. Add them to NAME_FIXES.")
+    return names
+
+
 def build_database(db_path: Path = DB_PATH) -> None:
     df = pd.read_csv(INJURIES_CSV)
+    df["Name"] = standardize_names(df["Name"])
     results = pd.read_csv(RESULTS_CSV)
 
     con = sqlite3.connect(db_path)
